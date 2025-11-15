@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>El Buen Gusto - Licorería Premium</title>
+    <title>Licorería RYS - Bogotá</title>
     <!-- Carga de Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -44,7 +44,7 @@
     <header class="bg-[#111] shadow-xl sticky top-0 z-10">
         <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
             <div class="text-3xl font-bold text-[#D4AF37]">
-                El Buen Gusto
+                Licorería RYS
             </div>
             <div class="space-x-4 hidden md:flex">
                 <a href="#productos" class="text-gray-300 hover:text-[#D4AF37] transition duration-150">Productos</a>
@@ -70,10 +70,10 @@
         <!-- Sección Principal (Hero) -->
         <section class="relative h-[60vh] flex items-center justify-center text-center overflow-hidden">
             <!-- Imagen de fondo (placeholder elegante) -->
-            <div class="absolute inset-0 bg-cover bg-center opacity-30" style="background-image: url('https://placehold.co/1920x800/222/D4AF37?text=Licorería+Premium');"></div>
+            <div class="absolute inset-0 bg-cover bg-center opacity-30" style="background-image: url('https://placehold.co/1920x800/222/D4AF37?text=Licorer%C3%ADa+RYS+Bogot%C3%A1');"></div>
             <div class="relative z-0 p-8 rounded-xl bg-black/50 backdrop-blur-sm">
-                <h1 class="text-6xl text-[#D4AF37] mb-4 tracking-wider">La Cava Exclusiva</h1>
-                <p class="text-xl text-gray-300 max-w-2xl mx-auto">Vinos, licores y destilados finos para las ocasiones más especiales.</p>
+                <h1 class="text-6xl text-[#D4AF37] mb-4 tracking-wider">Licorería RYS — Bogotá</h1>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto">    Descubre nuestra cuidada selección de bebidas premium. En nuestra tienda online, te ofrecemos una **amplia gama de vinos** de las mejores bodegas, **cervezas artesanales e importadas**, **whiskys** escoceses e irlandeses, y muchos **otros licores** y bebidas espirituosas. Explora nuestro catálogo y encuentra la bebida perfecta para cada ocasión.</p>
                 <a href="#productos" class="mt-8 inline-block px-8 py-3 bg-[#D4AF37] text-black font-semibold rounded-full hover:bg-yellow-600 transition duration-300 btn-primary">Ver Catálogo</a>
             </div>
         </section>
@@ -82,42 +82,42 @@
         <section id="productos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
             <h2 class="text-4xl text-center text-[#D4AF37] mb-12">Nuestros Destacados</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Tarjeta de Producto 1: Whisky -->
+                <!-- Categoría 1: Cervezas -->
+                <div class="card-bg rounded-xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <div class="h-48 bg-gray-700 flex items-center justify-center">
+                        <span class="text-6xl text-white opacity-20">🍺</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl text-white mb-2">Cervezas</h3>
+                        <p class="text-gray-400 mb-4 text-sm">Variedad local y artesanal: lagers, ales y cervezas de temporada.</p>
+                        <span class="text-[#D4AF37] font-bold text-xl">Desde $6.00</span>
+                        <button class="mt-4 w-full px-4 py-2 bg-[#D4AF37] text-black font-medium rounded-lg hover:bg-yellow-600 btn-primary">Ver Cervezas</button>
+                    </div>
+                </div>
+
+                <!-- Categoría 2: Whisky -->
                 <div class="card-bg rounded-xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
                     <div class="h-48 bg-gray-700 flex items-center justify-center">
                         <span class="text-6xl text-white opacity-20">🥃</span>
                     </div>
                     <div class="p-6">
-                        <h3 class="text-2xl text-white mb-2">Single Malt Escocés</h3>
-                        <p class="text-gray-400 mb-4 text-sm">Añejado 18 años. Notas ahumadas, caramelo y especias.</p>
-                        <span class="text-[#D4AF37] font-bold text-xl">$150.00</span>
-                        <button class="mt-4 w-full px-4 py-2 bg-[#D4AF37] text-black font-medium rounded-lg hover:bg-yellow-600 btn-primary">Añadir al Carrito</button>
+                        <h3 class="text-2xl text-white mb-2">Whisky</h3>
+                        <p class="text-gray-400 mb-4 text-sm">Single malts, blends y whiskies de edición limitada para conocedores.</p>
+                        <span class="text-[#D4AF37] font-bold text-xl">Desde $45.00</span>
+                        <button class="mt-4 w-full px-4 py-2 bg-[#D4AF37] text-black font-medium rounded-lg hover:bg-yellow-600 btn-primary">Ver Whisky</button>
                     </div>
                 </div>
 
-                <!-- Tarjeta de Producto 2: Vino Tinto -->
+                <!-- Categoría 3: Tequilas -->
                 <div class="card-bg rounded-xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
                     <div class="h-48 bg-gray-700 flex items-center justify-center">
-                        <span class="text-6xl text-white opacity-20">🍷</span>
+                        <span class="text-6xl text-white opacity-20">🍹</span>
                     </div>
                     <div class="p-6">
-                        <h3 class="text-2xl text-white mb-2">Gran Reserva Chileno</h3>
-                        <p class="text-gray-400 mb-4 text-sm">Cuerpo robusto, aromas a frutos rojos y vainilla.</p>
-                        <span class="text-[#D4AF37] font-bold text-xl">$45.00</span>
-                        <button class="mt-4 w-full px-4 py-2 bg-[#D4AF37] text-black font-medium rounded-lg hover:bg-yellow-600 btn-primary">Añadir al Carrito</button>
-                    </div>
-                </div>
-
-                <!-- Tarjeta de Producto 3: Ron Premium -->
-                <div class="card-bg rounded-xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
-                    <div class="h-48 bg-gray-700 flex items-center justify-center">
-                        <span class="text-6xl text-white opacity-20">🍸</span>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-2xl text-white mb-2">Ron Añejo del Caribe</h3>
-                        <p class="text-gray-400 mb-4 text-sm">7 años de añejamiento en barricas de roble blanco.</p>
-                        <span class="text-[#D4AF37] font-bold text-xl">$75.00</span>
-                        <button class="mt-4 w-full px-4 py-2 bg-[#D4AF37] text-black font-medium rounded-lg hover:bg-yellow-600 btn-primary">Añadir al Carrito</button>
+                        <h3 class="text-2xl text-white mb-2">Tequilas</h3>
+                        <p class="text-gray-400 mb-4 text-sm">Blancos, reposados y añejos: tequilas auténticos de México.</p>
+                        <span class="text-[#D4AF37] font-bold text-xl">Desde $25.00</span>
+                        <button class="mt-4 w-full px-4 py-2 bg-[#D4AF37] text-black font-medium rounded-lg hover:bg-yellow-600 btn-primary">Ver Tequilas</button>
                     </div>
                 </div>
             </div>
@@ -155,9 +155,9 @@
     <!-- Pie de Página -->
     <footer id="contacto" class="bg-[#111] py-8 mt-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p class="text-gray-400 mb-2">&copy; 2024 El Buen Gusto. Todos los derechos reservados.</p>
-            <p class="text-gray-500 text-sm">Dirección: Calle Ficticia 123, Ciudad, País.</p>
-            <p class="text-gray-500 text-sm">Email: info@elbuengusto.com | Tel: +57 123 4567</p>
+            <p class="text-gray-400 mb-2">&copy; 2025 Licorería RYS. Todos los derechos reservados.</p>
+            <p class="text-gray-500 text-sm">Dirección: Bogotá, Colombia.</p>
+            <p class="text-gray-500 text-sm">Email: info@licoreriarys.com | Tel: +57 123 4567</p>
         </div>
     </footer>
 
