@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Buen Gusto - Licorería Premium</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Fuente personalizada para un toque premium */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d0d0d; /* Fondo muy oscuro */
+            color: #f7f7f7;
+        }
+        h1, h2, h3 {
+            font-family: 'Cinzel', serif;
+        }
+        /* Estilos para el efecto de sombra y redondeado */
+        .card-bg {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.05);
+        }
+        .btn-primary {
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(181, 137, 76, 0.3);
+        }
+        /* Estilo para el área de sugerencias del Barman Gemini */
+        .gemini-response {
+            white-space: pre-wrap;
+            min-height: 100px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Encabezado y Navegación -->
+    <header class="bg-[#111] shadow-xl sticky top-0 z-10">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="text-3xl font-bold text-[#D4AF37]">
+                El Buen Gusto
+            </div>
+            <div class="space-x-4 hidden md:flex">
+                <a href="#productos" class="text-gray-300 hover:text-[#D4AF37] transition duration-150">Productos</a>
+                <a href="#barman" class="text-gray-300 hover:text-[#D4AF37] transition duration-150">Barman IA</a>
+                <a href="#contacto" class="text-gray-300 hover:text-[#D4AF37] transition duration-150">Contacto</a>
+            </div>
+            <!-- Botón de Menú Móvil (oculto en desktop) -->
+            <button id="menu-toggle" class="md:hidden text-gray-300 hover:text-[#D4AF37]">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </nav>
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#111]">
+            <a href="#productos" class="block px-4 py-2 text-gray-300 hover:bg-[#222]">Productos</a>
+            <a href="#barman" class="block px-4 py-2 text-gray-300 hover:bg-[#222]">Barman IA</a>
+            <a href="#contacto" class="block px-4 py-2 text-gray-300 hover:bg-[#222]">Contacto</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Sección Principal (Hero) -->
+        <section class="relative h-[60vh] flex items-center justify-center text-center overflow-hidden">
+            <!-- Imagen de fondo (placeholder elegante) -->
+            <div class="absolute inset-0 bg-cover bg-center opacity-30" style="background-image: url('https://placehold.co/1920x800/222/D4AF37?text=Licorería+Premium');"></div>
+            <div class="relative z-0 p-8 rounded-xl bg-black/50 backdrop-blur-sm">
+                <h1 class="text-6xl text-[#D4AF37] mb-4 tracking-wider">La Cava Exclusiva</h1>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto">Vinos, licores y destilados finos para las ocasiones más especiales.</p>
+                <a href="#productos" class="mt-8 inline-block px-8 py-3 bg-[#D4AF37] text-black font-semibold rounded-full hover:bg-yellow-600 transition duration-300 btn-primary">Ver Catálogo</a>
+            </div>
+        </section>
+
+        <!-- Sección de Productos Destacados -->
+        <section id="productos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <h2 class="text-4xl text-center text-[#D4AF37] mb-12">Nuestros Destacados</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Tarjeta de Producto 1: Whisky -->
+                <div class="card-bg rounded-xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <div class="h-48 bg-gray-700 flex items-center justify-center">
+                        <span class="text-6xl text-white opacity-20">🥃</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl text-white mb-2">Single Malt Escocés</h3>
+                        <p class="text-gray-400 mb-4 text-sm">Añejado 18 años. Notas ahumadas, caramelo y especias.</p>
+                        <span class="text-[#D4AF37] font-bold text-xl">$150.00</span>
+                        <button class="mt-4 w-full px-4 py-2 bg-[#D4AF37] text-black font-medium rounded-lg hover:bg-yellow-600 btn-primary">Añadir al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Producto 2: Vino Tinto -->
+                <div class="card-bg rounded-xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <div class="h-48 bg-gray-700 flex items-center justify-center">
+                        <span class="text-6xl text-white opacity-20">🍷</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl text-white mb-2">Gran Reserva Chileno</h3>
+                        <p class="text-gray-400 mb-4 text-sm">Cuerpo robusto, aromas a frutos rojos y vainilla.</p>
+                        <span class="text-[#D4AF37] font-bold text-xl">$45.00</span>
+                        <button class="mt-4 w-full px-4 py-2 bg-[#D4AF37] text-black font-medium rounded-lg hover:bg-yellow-600 btn-primary">Añadir al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Producto 3: Ron Premium -->
+                <div class="card-bg rounded-xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <div class="h-48 bg-gray-700 flex items-center justify-center">
+                        <span class="text-6xl text-white opacity-20">🍸</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl text-white mb-2">Ron Añejo del Caribe</h3>
+                        <p class="text-gray-400 mb-4 text-sm">7 años de añejamiento en barricas de roble blanco.</p>
+                        <span class="text-[#D4AF37] font-bold text-xl">$75.00</span>
+                        <button class="mt-4 w-full px-4 py-2 bg-[#D4AF37] text-black font-medium rounded-lg hover:bg-yellow-600 btn-primary">Añadir al Carrito</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Dinámica: Barman Gemini (Uso de la API) -->
+        <section id="barman" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="card-bg rounded-xl p-8">
+                <h2 class="text-4xl text-center text-[#D4AF37] mb-8">Barman Gemini 🤖</h2>
+                <p class="text-gray-400 text-center mb-6">Pregúntale a nuestra inteligencia artificial cualquier cosa sobre cócteles, maridajes o la historia de las bebidas.</p>
+
+                <div class="flex flex-col sm:flex-row gap-4 mb-4">
+                    <input type="text" id="user-query" placeholder="Ej: ¿Cómo hacer un Old Fashioned?" class="flex-grow p-3 rounded-lg bg-[#2a2a2a] border border-[#333] focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] text-white">
+                    <button id="generate-btn" class="px-6 py-3 bg-[#D4AF37] text-black font-semibold rounded-lg hover:bg-yellow-600 btn-primary flex-shrink-0">
+                        Sugerencia 🥂
+                    </button>
+                </div>
+                
+                <div id="loading-indicator" class="text-center text-[#D4AF37] mt-4 hidden">
+                    Preparando tu bebida...
+                    <svg class="animate-spin h-5 w-5 mr-3 inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="#D4AF37" d="M4 12a8 8 0 018-8v8H4z"></path>
+                    </svg>
+                </div>
+
+                <div id="gemini-output" class="gemini-response p-4 mt-6 rounded-lg border border-[#333] bg-[#2a2a2a] text-gray-300">
+                    Aquí aparecerá la receta o sugerencia de maridaje que solicites.
+                </div>
+                <div id="sources-output" class="text-xs text-gray-500 mt-2"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer id="contacto" class="bg-[#111] py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-400 mb-2">&copy; 2024 El Buen Gusto. Todos los derechos reservados.</p>
+            <p class="text-gray-500 text-sm">Dirección: Calle Ficticia 123, Ciudad, País.</p>
+            <p class="text-gray-500 text-sm">Email: info@elbuengusto.com | Tel: +57 123 4567</p>
+        </div>
+    </footer>
+
+    <!-- Scripts de Interacción (JavaScript) -->
+    <script type="module">
+        // ==========================================================
+        // CONFIGURACIÓN E INICIALIZACIÓN DE FIREBASE (Requerido por el entorno)
+        // La funcionalidad principal del Barman IA usa la API de Gemini.
+        // ==========================================================
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Variables globales proporcionadas por el entorno
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let db, auth;
+
+        if (firebaseConfig) {
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                setLogLevel('debug'); // Para ver logs en consola
+                
+                // Autenticación
+                (async () => {
+                    if (initialAuthToken) {
+                        await signInWithCustomToken(auth, initialAuthToken);
+                        console.log("Usuario autenticado con token personalizado.");
+                    } else {
+                        await signInAnonymously(auth);
+                        console.log("Usuario autenticado anónimamente.");
+                    }
+                })();
+
+            } catch (error) {
+                console.error("Error al inicializar Firebase o autenticar:", error);
+            }
+        } else {
+            console.warn("Configuración de Firebase no disponible.");
+        }
+
+        // ==========================================================
+        // LÓGICA DEL BARMAN GEMINI
+        // ==========================================================
+
+        const apiKey = ""; // La clave se proporciona automáticamente en runtime
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+        
+        const userQueryInput = document.getElementById('user-query');
+        const generateBtn = document.getElementById('generate-btn');
+        const outputDiv = document.getElementById('gemini-output');
+        const loadingIndicator = document.getElementById('loading-indicator');
+        const sourcesOutput = document.getElementById('sources-output');
+        
+        // Toggle del menú móvil
+        document.getElementById('menu-toggle').addEventListener('click', () => {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Manejador de eventos para el botón de generación
+        generateBtn.addEventListener('click', () => {
+            const userQuery = userQueryInput.value.trim();
+            if (userQuery) {
+                callGeminiAPI(userQuery);
+            } else {
+                outputDiv.innerHTML = 'Por favor, introduce una pregunta sobre cócteles o maridajes.';
+            }
+        });
+
+        // Función para la llamada a la API de Gemini con retardo exponencial (Exponential Backoff)
+        async function callGeminiAPI(query, retries = 0) {
+            loadingIndicator.classList.remove('hidden');
+            outputDiv.innerHTML = '';
+            sourcesOutput.innerHTML = '';
+            generateBtn.disabled = true;
+
+            const systemPrompt = "Actúa como un Barman profesional, experto en coctelería y maridajes de licores. Responde la pregunta del usuario con una receta concisa o una sugerencia de maridaje elegante. Asegúrate de que tu respuesta esté basada en información real.";
+            
+            const payload = {
+                contents: [{ parts: [{ text: query }] }],
+                // Habilitamos Google Search para tener información actualizada (grounding)
+                tools: [{ "google_search": {} }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+
+            const delay = 2 ** retries * 1000; // 1s, 2s, 4s, ...
+            if (retries > 0) await new Promise(resolve => setTimeout(resolve, delay));
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.status === 429 && retries < 3) {
+                    // Manejar rate limiting con reintento
+                    console.warn(`Demasiadas peticiones (429). Reintentando en ${delay / 1000}s...`);
+                    return callGeminiAPI(query, retries + 1);
+                }
+
+                if (!response.ok) {
+                    throw new Error(`Error HTTP: ${response.status}`);
+                }
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const text = candidate.content.parts[0].text;
+                    outputDiv.textContent = text; // Usar textContent para seguridad
+
+                    // Extraer y mostrar fuentes (Grounding)
+                    let sources = [];
+                    const groundingMetadata = candidate.groundingMetadata;
+                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                        sources = groundingMetadata.groundingAttributions
+                            .map(attribution => ({
+                                uri: attribution.web?.uri,
+                                title: attribution.web?.title,
+                            }))
+                            .filter(source => source.uri && source.title);
+                    }
+
+                    if (sources.length > 0) {
+                        sourcesOutput.innerHTML = 'Fuentes: ' + sources.map(s => 
+                            `<a href="${s.uri}" target="_blank" class="text-blue-400 hover:text-blue-200">${s.title}</a>`
+                        ).join(' | ');
+                    } else {
+                        sourcesOutput.innerHTML = 'Fuentes: No se utilizaron fuentes externas.';
+                    }
+
+                } else {
+                    outputDiv.textContent = 'Lo siento, no pude generar una sugerencia. Intenta con otra pregunta.';
+                }
+
+            } catch (error) {
+                console.error("Error al llamar a la API de Gemini:", error);
+                outputDiv.textContent = `Ocurrió un error inesperado: ${error.message}.`;
+            } finally {
+                loadingIndicator.classList.add('hidden');
+                generateBtn.disabled = false;
+            }
+        }
+
+    </script>
+</body>
+</html>
